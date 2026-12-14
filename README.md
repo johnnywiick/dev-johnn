@@ -143,3 +143,4 @@ Formado em Análise e Desenvolvimento de Sistemas. Barbacena/MG.
 ## Licença
 
 Este projeto é proprietário. Todos os direitos reservados © 2026 Dev.johnn.
+
