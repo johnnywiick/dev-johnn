@@ -3,14 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="only dark">
+<meta name="supported-color-schemes" content="dark">
+<meta name="theme-color" content="#070708">
 <title>Dev.johnn — Seu comércio vendendo sem pagar comissão</title>
 <meta name="description" content="Página com cardápio ou agendamento, pedido direto no WhatsApp e preço fechado. Barbacena, Juiz de Fora e região.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,800;0,900;1,900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#070708;--card:#101014;--line:#23232c;--txt:#fff;--mut:#a9a9b8;--acc:#ffb020;--acc2:#ff5c39;--grn:#25d366}
+:root{color-scheme:only dark;forced-color-adjust:none;--bg:#070708;--card:#101014;--line:#23232c;--txt:#fff;--mut:#a9a9b8;--acc:#ffb020;--acc2:#ff5c39;--grn:#25d366}
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;background:#070708}
 body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
 h1,h2,h3,.logo{font-family:Archivo,sans-serif}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
@@ -264,10 +267,11 @@ form.sample input,form.sample select{background:#0d0d12;border:1px solid var(--l
   <section>
     <div class="kicker">Prova, não promessa</div>
     <h2>Trabalho no ar</h2>
-    <div class="grid">
-      <div class="card"><h3>AgendaFácil</h3><p style="margin:8px 0 14px">Sistema de agendamento com lembrete de confirmação, painel e privacidade levada a sério.</p><a href="https://agendafacil2026.vercel.app" target="_blank" rel="noopener" style="color:var(--acc);font-weight:700;text-decoration:none">Abrir o AgendaFácil →</a></div>
-      <div class="card"><h3>Código aberto</h3><p style="margin:8px 0 14px">Meus projetos e sistemas com código público, pra você conferir como eu trabalho.</p><a href="https://github.com/johnnywiick" target="_blank" rel="noopener" style="color:var(--acc);font-weight:700;text-decoration:none">Ver no GitHub →</a></div>
-      <div class="card"><h3>Contra o genérico</h3><p style="margin:8px 0">Construtor te prende em mensalidade com modelo igual ao de todo mundo. Aplicativo fica com sua margem. Aqui a página é sua, com a sua cara.</p></div>
+    <img src="trabalhos-arte-v13.webp?v=13" alt="AgendaFácil, Bella Napoli e VagaCerta AI em celulares" style="width:100%;height:auto;border-radius:22px;border:1px solid var(--line);box-shadow:0 24px 70px rgba(0,0,0,.55)">
+    <div class="grid" style="margin-top:18px">
+      <div class="card"><h3>AgendaFácil</h3><p style="margin:8px 0 0">Sistema de agendamento com lembrete de confirmação, painel e privacidade levada a sério.</p></div>
+      <div class="card"><h3>Bella Napoli</h3><p style="margin:8px 0 0">Cardápio digital com fotos, sabores e pedido direto no WhatsApp, sem comissão de aplicativo.</p></div>
+      <div class="card"><h3>VagaCerta AI</h3><p style="margin:8px 0 0">Plataforma que analisa a compatibilidade entre currículo e vaga com inteligência artificial.</p></div>
     </div>
   </section>
 
@@ -337,5 +341,252 @@ document.querySelectorAll('section,.card,figure,.final').forEach(el=>{el.classLi
 </script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<!-- Chatbox Dev.johnn: assistente virtual custo zero, roda no navegador, sem enviar dados -->
+<style>
+#dj-chat-btn{position:fixed;right:16px;bottom:16px;z-index:90;width:58px;height:58px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#180d00;border:2px solid rgba(255,255,255,.25);border-radius:50%;padding:0;font-family:Archivo,sans-serif;font-weight:900;font-size:1.45rem;line-height:1;cursor:pointer;box-shadow:0 14px 36px rgba(255,150,40,.45),0 8px 24px rgba(0,0,0,.5);transition:transform .2s}#dj-chat-btn:active{transform:scale(.92)}
+#dj-chat{font-family:Inter,system-ui,sans-serif;position:fixed;right:16px;bottom:86px;z-index:91;width:min(380px,calc(100vw - 24px));height:min(580px,calc(100dvh - 110px));background:linear-gradient(180deg,#16161e,#0d0d12);border:1px solid rgba(255,176,32,.45);border-radius:26px;box-shadow:0 34px 90px rgba(0,0,0,.75),0 0 0 1px rgba(255,176,32,.08),0 18px 50px rgba(255,140,30,.18);display:flex;flex-direction:column;overflow:hidden;opacity:0;visibility:hidden;transform:translateY(18px) scale(.96);transform-origin:bottom right;transition:opacity .32s ease,transform .32s cubic-bezier(.2,.9,.3,1.2),visibility .32s}
+#dj-chat.open{opacity:1;visibility:visible;transform:none}
+#dj-chat header{position:static;background:linear-gradient(135deg,rgba(255,176,32,.16),rgba(255,92,57,.08)),#14141b;border-bottom:1px solid rgba(255,176,32,.35);padding:16px 18px;display:flex;justify-content:space-between;align-items:center;backdrop-filter:none}
+#dj-chat header b{font-family:Archivo,sans-serif}
+#dj-chat header small{display:block;color:var(--mut);font-weight:400;margin-top:2px}
+#dj-close{background:transparent;border:0;color:#fff;font-size:1.3rem;cursor:pointer;line-height:1}
+#dj-msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.dj-msg{max-width:88%;padding:11px 14px;border-radius:16px;line-height:1.45;font-size:.93rem;white-space:pre-line;box-shadow:0 6px 18px rgba(0,0,0,.28);animation:djIn .28s ease both}@keyframes djIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.dj-bot{background:#1a1a22;border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start}
+.dj-user{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#180d00;font-weight:600;border-bottom-right-radius:4px;align-self:flex-end}
+.dj-msg a{color:var(--acc);font-weight:800}
+.dj-user a{color:#180d00}
+#dj-quick{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 12px}
+#dj-quick button{font-family:inherit;background:rgba(255,176,32,.07);color:#fff;border:1px solid rgba(255,176,32,.4);border-radius:999px;padding:8px 13px;font-size:.82rem;font-weight:700;cursor:pointer;transition:.2s}#dj-quick button:active{transform:scale(.96)}
+#dj-quick button:hover{border-color:var(--acc);color:var(--acc)}
+#dj-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+#dj-input{font-family:inherit;flex:1;background:#0d0d12;border:1px solid var(--line);color:#fff;border-radius:999px;padding:12px 16px;font-size:.95rem;outline:none;min-width:0}
+#dj-input:focus{border-color:var(--acc)}
+#dj-send{font-family:inherit;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#180d00;border:0;border-radius:999px;padding:12px 18px;font-weight:900;cursor:pointer}
+@media(max-width:820px){#dj-chat-btn{right:14px;bottom:14px;width:54px;height:54px}#dj-chat{right:12px;bottom:80px}}
+</style>
+<button id="dj-chat-btn" aria-label="Abrir chat de dúvidas" title="Tirar dúvida">💬</button>
+<div id="dj-chat" role="dialog" aria-label="Chat de dúvidas Dev.johnn">
+  <header><div><b>Dev<span style="color:var(--acc2)">.</span><span style="color:var(--acc)">johnn</span></b><small>Assistente virtual · responde na hora</small></div><button id="dj-close" aria-label="Fechar chat">×</button></header>
+  <div id="dj-msgs"></div>
+  <div id="dj-quick"></div>
+  <form id="dj-form"><input id="dj-input" placeholder="Escreve sua dúvida..." autocomplete="off"><button id="dj-send" type="submit">Enviar</button></form>
+</div>
+<script>
+(function(){
+var DIRECT='https://instagram.com/dev.johnn';
+var msgs=document.getElementById('dj-msgs'),quick=document.getElementById('dj-quick'),chat=document.getElementById('dj-chat'),started=false;
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function add(text,who){var d=document.createElement('div');d.className='dj-msg '+(who==='user'?'dj-user':'dj-bot');d.innerHTML=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
+function chips(list){quick.innerHTML='';list.forEach(function(q){var b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=function(){ask(q)};quick.appendChild(b)})}
+var DEFAULT_CHIPS=['Quero a amostra grátis','Que tipos de site vocês fazem?','Quanto custa?','Formas de pagamento','Como funciona?'];
+var RULES=[
+ {k:['amostra','gratis','teste','ver como fica'],a:'A amostra é grátis e sem compromisso: o Johnny monta a página com a logo e as cores do seu negócio pra você ver antes de decidir qualquer coisa.\n\nPra pedir, é só chamar no direct: <a href="'+DIRECT+'" target="_blank" rel="noopener">@dev.johnn</a> — ou preencher o formulário "Pede a sua" aqui na página, que ele monta a mensagem pronta.',c:['Como funciona?','O que você faz?','Quanto custa?']},
+ {k:['preco','quanto custa','valor','custa','mensalidade','pacote','orcamento'],a:'Preço fechado, sem letra miúda:\n\n• Página com cardápio ou agendamento: R$ 397 único ou R$ 49,90/mês\n• Site profissional (mais pedido): R$ 897 único ou R$ 79,90/mês, com domínio .com.br no seu nome\n• Sistema completo: R$ 1.497 único ou R$ 129,90/mês\n\nAmostra grátis antes de fechar e segunda metade só quando você aprovar. Garantia de 7 dias.',c:['Formas de pagamento','Quero a amostra grátis']},
+ {k:['como funciona','prazo','demora','entrega','etapa','processo'],a:'Funciona assim:\n1️⃣ Você chama e conta do negócio\n2️⃣ O Johnny monta a amostra grátis com a sua cara\n3️⃣ Você aprova e pede ajustes\n4️⃣ Página no ar, com link pra bio e pedido/agendamento no seu WhatsApp\n\nNo ar em até 7 dias.',c:['Quero a amostra grátis','Quanto custa?']},
+ {k:['cardapio','delivery','pedido','lanchonete','hamburguer','pizza','restaurante','padaria','confeitaria'],a:'Pra comida, a página tem cardápio com fotos e preços, e o cliente monta o pedido que chega organizado no seu WhatsApp — sem comissão de aplicativo.\n\nQuer ver com a cara do seu negócio? A amostra é grátis: <a href="'+DIRECT+'" target="_blank" rel="noopener">chama no direct</a>.',c:['Quero a amostra grátis','Quanto custa?']},
+ {k:['agendamento','agenda','horario','salao','barbearia','estetica','pet','banho','tosa','clinica'],a:'Pra quem trabalha com horário, a página mostra seus serviços e o cliente escolhe o horário, com o pedido de agendamento chegando no seu WhatsApp.\n\nQuer ver funcionando com o seu negócio? A amostra é grátis: <a href="'+DIRECT+'" target="_blank" rel="noopener">chama no direct</a>.',c:['Quero a amostra grátis','Como funciona?']},
+ {k:['o que voce faz','servico','faz o que','trabalha com','site','pagina','sistema','loja','academia'],a:'A Dev.johnn monta páginas e sistemas pra comércio: cardápio digital, agendamento online, vitrine de produtos e pedido direto no WhatsApp — com a logo e as cores do seu negócio.\n\nAtende Barbacena, Juiz de Fora e todo o Brasil online.',c:['Quero a amostra grátis','Como funciona?','Quanto custa?']},
+ {k:['dominio','hospedagem','link','bio','instagram','google'],a:'Pra começar você não precisa se preocupar com domínio nem hospedagem: a página já sai com link pronto pra colocar na bio do Instagram e divulgar.\n\nSe quiser domínio próprio depois, o Johnny te explica as opções.',c:['Quero a amostra grátis','Como funciona?']},
+ {k:['comissao','ifood','aplicativo','app'],a:'Com página própria, o pedido é direto no seu WhatsApp: comissão zero por pedido. O cliente é seu, não do aplicativo.',c:['Quero a amostra grátis','Quanto custa?']},
+ {k:['cidade','atende','onde','barbacena','juiz de fora','brasil'],a:'O Johnny é de Barbacena/MG e atende Barbacena, Juiz de Fora e região — e o resto do Brasil todo online, sem problema.',c:['Quero a amostra grátis','Como funciona?']},
+ {k:['whatsapp','telefone','contato','falar','humano','johnny'],a:'Pra falar direto com o Johnny, chama no direct do Instagram: <a href="'+DIRECT+'" target="_blank" rel="noopener">@dev.johnn</a>. É ele mesmo quem responde por lá — aqui eu só adianto o básico.',c:['Quero a amostra grátis']},
+ {k:['pagamento','pagar','pix','cartao','parcel','forma de pagamento','entrada','metade'],a:'Você escolhe: pagamento único (paga uma vez e é seu) ou mensalidade (eu cuido de hospedagem, domínio, suporte e alterações; implantação de R$ 79,90).\n\nA segunda metade só é paga quando você aprovar. A forma de pagamento é combinada direto com o Johnny no direct: <a href="'+DIRECT+'" target="_blank" rel="noopener">@dev.johnn</a>\n\nNa página do seu negócio também dá pra ligar pagamento online (Pix e cartão) como integração: + R$ 29,90/mês.',c:['Quanto custa?','Quero a amostra grátis']},
+ {k:['tipo de site','tipos de site','que site','quais sites','faz site','landing','vitrine','catalogo'],a:'A gente faz:\n\n🍔 Cardápio digital — foto, preço e pedido no WhatsApp\n📅 Agendamento online — salão, barbearia, estética, pet\n🏪 Página pra comércio — vitrine, horários, endereço e WhatsApp\n⚙️ Sistema completo — agendamento com lembrete, pedidos ou painel de gestão\n\nTudo com a logo e as cores do seu negócio, sem comissão por pedido.',c:['Quero a amostra grátis','Quanto custa?']},
+ {k:['suporte','manutencao','alteracao','mudar preco','atualizar','erro','correcao','garantia'],a:'Tem garantia de 7 dias e 30 dias corrigindo qualquer erro sem custo.\n\nNa mensalidade, hospedagem, domínio, suporte e alterações já estão inclusos. No pagamento único, hospedagem e domínio ficam por sua conta depois do primeiro ano — e você fala direto com o Johnny pra ajustar preço, texto e foto.',c:['Quanto custa?','Formas de pagamento']},
+ {k:['integracao','turbinar','chatbot','cupom','fidelidade','relatorio','maps','avaliacao'],a:'Dá pra turbinar a página com integrações:\n\n• Pagamento online Pix/cartão: + R$ 29,90/mês\n• Chatbot no WhatsApp 24h: + R$ 49,90/mês\n• Google Maps e avaliações: + R$ 97 único\n• Instagram na página: + R$ 97 único\n• Cupom e fidelidade: + R$ 19,90/mês\n• Relatório de pedidos: + R$ 19,90/mês',c:['Quanto custa?','Quero a amostra grátis']},
+ {k:['oi','ola','bom dia','boa tarde','boa noite','e ai'],a:'Oi! 👋 Sou o assistente virtual da Dev.johnn. Posso te explicar como funciona, o que a gente monta pro seu comércio ou como pedir a amostra grátis. O que você quer saber?',c:DEFAULT_CHIPS},
+ {k:['obrigado','valeu','brigado'],a:'Por nada! Se quiser ver a página do seu negócio pronta, a amostra é grátis: <a href="'+DIRECT+'" target="_blank" rel="noopener">chama o @dev.johnn no direct</a> 😎',c:['Quero a amostra grátis']}
+];
+function reply(q){
+ var n=norm(q),best=null,score=0;
+ RULES.forEach(function(r){var s=0;r.k.forEach(function(k){if(n.indexOf(norm(k))>-1)s+=k.length});if(s>score){score=s;best=r}});
+ if(best)return best;
+ return {a:'Boa pergunta! Essa eu não sei responder sozinho — mas o Johnny responde direto no Instagram: <a href="'+DIRECT+'" target="_blank" rel="noopener">@dev.johnn</a>.\n\nSe quiser, também posso te explicar a amostra grátis ou como funciona.',c:DEFAULT_CHIPS};
+}
+function ask(q){
+ add(q.replace(/</g,'&lt;'),'user');
+ setTimeout(function(){var r=reply(q);add(r.a,'bot');chips(r.c||DEFAULT_CHIPS)},450);
+}
+document.getElementById('dj-chat-btn').onclick=function(){
+ chat.classList.toggle('open');
+ if(chat.classList.contains('open')&&!started){started=true;add('Oi! 👋 Sou o assistente virtual da Dev.johnn.\n\nQuer saber como funciona, o que dá pra montar pro seu comércio ou como pedir a <b>amostra grátis</b>?','bot');chips(DEFAULT_CHIPS)}
+};
+document.getElementById('dj-close').onclick=function(){chat.classList.remove('open')};
+document.getElementById('dj-form').onsubmit=function(e){e.preventDefault();var i=document.getElementById('dj-input'),v=i.value.trim();if(!v)return;i.value='';ask(v)};
+})();
+</script>
+
+
+<!-- Samsung Internet forced-dark compensation: canvas paint is not repainted by forced dark.
+     Detection: white SVG drawn to canvas reads back dark only under forced dark.
+     Compensation applies ONLY then; other browsers render the original page untouched. -->
+<style>
+.dj-fd .logo .name,.dj-fd .kicker,.dj-fd .marquee i,.dj-fd .calc .big,.dj-fd .step b,.dj-fd .hl-col,.dj-fd .dj-msg a{color:#c46e00!important}
+.dj-fd .logo .dot2{color:#ff7a57!important}
+.dj-fd a[style]{color:#c46e00!important}
+.dj-fd .hot,.dj-fd .ba .new,.dj-fd .card:hover,.dj-fd .niche:hover,.dj-fd #dj-input:focus{border-color:#ff8c00!important}
+.dj-fd img{filter:brightness(1.43)}
+.dj-fd .dj-hide-text{color:transparent!important}
+.dj-fd h1 .hl.dj-hl-painted{visibility:hidden}
+.dj-cv{position:absolute;inset:0;pointer-events:none}
+#dj-hl-cv{position:absolute;pointer-events:none;z-index:5}
+.dj-fd h1 .hl.dj-hl-solid{background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;color:#e07b00!important;-webkit-text-fill-color:#e07b00!important;visibility:visible!important}
+</style>
+<script>
+(function(){
+function isForcedDark(cb){
+  if(/[?&]djfd=1/.test(location.search))return cb(true);
+  if(!/SamsungBrowser/i.test(navigator.userAgent))return cb(false);
+  var svg='<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"><rect width="1" height="1" fill="#fff"/></svg>';
+  var img=new Image();
+  img.onload=function(){try{
+    var c=document.createElement('canvas');c.width=c.height=1;
+    var x=c.getContext('2d');x.drawImage(img,0,0,1,1);
+    cb(x.getImageData(0,0,1,1).data[0]<250);
+  }catch(e){cb(false)}};
+  img.onerror=function(){cb(false)};
+  img.src='data:image/svg+xml,'+encodeURIComponent(svg);
+}
+var ACC='#ffb020',ACC2='#ff5c39',GRN='#25d366',INK='#180d00';
+function setup(el){
+  var cs=getComputedStyle(el);
+  if(cs.position==='static')el.style.position='relative';
+  var cv=el.querySelector(':scope > canvas.dj-cv');
+  if(!cv){cv=document.createElement('canvas');cv.className='dj-cv';cv.setAttribute('aria-hidden','true');el.appendChild(cv)}
+  var w=el.clientWidth,h=el.clientHeight,dpr=Math.min(window.devicePixelRatio||1,3);
+  cv.width=Math.max(1,Math.round(w*dpr));cv.height=Math.max(1,Math.round(h*dpr));
+  cv.style.width=w+'px';cv.style.height=h+'px';
+  var x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
+  return {cv:cv,x:x,w:w,h:h,cs:cs,r:parseFloat(cs.borderTopLeftRadius)||0};
+}
+function rr(x,w,h,r){r=Math.min(r,w/2,h/2);x.beginPath();x.moveTo(r,0);x.arcTo(w,0,w,h,r);x.arcTo(w,h,0,h,r);x.arcTo(0,h,0,0,r);x.arcTo(0,0,w,0,r);x.closePath()}
+function grad(x,w,h,c1,c2){var g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,c1);g.addColorStop(1,c2);return g}
+function paintBox(el,fill,textColor,align){
+  if(!el||!el.clientWidth)return;
+  var o=setup(el),x=o.x;
+  rr(x,o.w,o.h,o.r);x.fillStyle=fill==='grad'?grad(x,o.w,o.h,ACC,ACC2):fill;x.fill();
+  var text=(el.getAttribute('data-dj-text')||el.textContent||'').trim();
+  el.classList.add('dj-hide-text');
+  if(!text)return;
+  x.fillStyle=textColor;
+  x.font=o.cs.fontWeight+' '+o.cs.fontSize+' '+o.cs.fontFamily;
+  x.textBaseline='middle';
+  if(align==='left'){
+    x.textAlign='left';
+    var padL=parseFloat(o.cs.paddingLeft)||14,padT=parseFloat(o.cs.paddingTop)||11;
+    var lh=parseFloat(o.cs.lineHeight)||(parseFloat(o.cs.fontSize)*1.45);
+    var words=text.split(/\s+/),lines=[],line='';
+    words.forEach(function(wd){var t=line?line+' '+wd:wd;
+      if(x.measureText(t).width>o.w-padL*2&&line){lines.push(line);line=wd}else line=t});
+    if(line)lines.push(line);
+    lines.forEach(function(ln,i){x.fillText(ln,padL,padT+lh*(i+.5))});
+  }else{
+    x.textAlign='center';
+    x.fillText(text,o.w/2,o.h/2+1);
+  }
+}
+function paintBar(el){
+  if(!el||!el.clientWidth)return;
+  var o=setup(el),x=o.x;
+  var g=x.createLinearGradient(0,0,o.w,0);
+  g.addColorStop(0,'rgba(255,176,32,0)');g.addColorStop(.5,ACC);g.addColorStop(.78,ACC2);g.addColorStop(1,'rgba(255,92,57,0)');
+  rr(x,o.w,o.h,o.r);x.fillStyle=g;x.fill();
+}
+function paintGlow(el){
+  if(!el)return;
+  var o=setup(el),x=o.x,w=o.w,h=o.h;
+  function blob(cx,cy,rx,ry,color){
+    x.save();x.translate(cx,cy);x.scale(rx,ry);
+    var g=x.createRadialGradient(0,0,0,0,0,1);
+    g.addColorStop(0,color);g.addColorStop(.65,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,0)');
+    x.fillStyle=g;x.fillRect(-1,-1,2,2);x.restore();
+  }
+  blob(w*.85,-80,700,380,'rgba(255,176,32,.28)');
+  blob(-w*.10,h*.45,600,340,'rgba(255,92,57,.16)');
+}
+function paintHl(el){
+  if(!el)return;
+  // NOTE: el is an inline <span>; clientWidth is 0 for inline elements
+  // (CSSOM View), so never guard on it here -- that silently skipped the
+  // word in v7/v8 while block-level buttons painted fine. Use the rect.
+  var host=el.closest('h1')||el.parentElement;
+  if(getComputedStyle(host).position==='static')host.style.position='relative';
+  var old=el.querySelector(':scope > canvas.dj-cv');if(old)old.remove();
+  var cv=document.getElementById('dj-hl-cv');
+  if(!cv){cv=document.createElement('canvas');cv.id='dj-hl-cv';cv.setAttribute('aria-hidden','true');host.appendChild(cv)}
+  var cs=getComputedStyle(el),fs=parseFloat(cs.fontSize);
+  var er=el.getBoundingClientRect(),hr=host.getBoundingClientRect();
+  if(!(er.width>=1)||!(fs>0)){
+    el.classList.remove('dj-hl-painted');
+    el.classList.add('dj-hl-solid');
+    return;
+  }
+  var w=Math.ceil(er.width),h=Math.ceil(fs*1.3),dpr=Math.min(window.devicePixelRatio||1,3);
+  cv.width=Math.max(1,Math.round(w*dpr));cv.height=Math.max(1,Math.round(h*dpr));
+  cv.style.width=w+'px';cv.style.height=h+'px';
+  cv.style.left=(er.left-hr.left)+'px';
+  cv.style.top=(er.top-hr.top-fs*.14)+'px';
+  var x=cv.getContext('2d');
+  x.setTransform(dpr,0,0,dpr,0,0);
+  x.clearRect(0,0,w,h);
+  x.font=cs.fontWeight+' '+fs+'px '+cs.fontFamily;
+  x.textBaseline='alphabetic';x.textAlign='left';
+  try{x.letterSpacing=cs.letterSpacing}catch(e){}
+  var text=(el.textContent||'').trim().toUpperCase();
+  var m=x.measureText(text),tw=m.width;
+  if(tw>w&&tw>0)x.setTransform(dpr*(w/tw),0,0,dpr,0,0);
+  var g=x.createLinearGradient(0,0,Math.max(w,tw),0);g.addColorStop(0,ACC);g.addColorStop(1,ACC2);
+  x.fillStyle=g;
+  var ascent=(m.actualBoundingBoxAscent>0)?m.actualBoundingBoxAscent:fs*.72;
+  x.fillText(text,0,fs*.14+er.height/2+ascent/2);
+  // Verify something actually painted; only then hide the dark original.
+  var painted=false;
+  try{
+    var data=x.getImageData(0,0,cv.width,cv.height).data;
+    for(var i=3;i<data.length;i+=16){if(data[i]>0){painted=true;break}}
+  }catch(e){painted=true}
+  if(painted){
+    el.classList.remove('dj-hl-solid');
+    el.classList.add('dj-hl-painted');
+  }else{
+    cv.remove();
+    el.classList.remove('dj-hl-painted');
+    el.classList.add('dj-hl-solid');
+  }
+}
+function clearStale(){
+  document.querySelectorAll('.tabs button canvas.dj-cv,.slot canvas.dj-cv').forEach(function(cv){
+    var el=cv.parentElement;
+    if(!el.classList.contains('on')&&!el.classList.contains('sel')){
+      cv.remove();el.classList.remove('dj-hide-text');
+    }
+  });
+}
+function paintAll(){
+  try{paintHl(document.querySelector('h1 .hl'))}catch(e){
+    var hl=document.querySelector('h1 .hl');
+    if(hl){hl.classList.remove('dj-hl-painted');hl.classList.add('dj-hl-solid')}
+  }
+  try{clearStale()}catch(e){}
+  document.querySelectorAll('.btn:not(.ghost),#dj-chat-btn,#dj-send').forEach(function(el){try{paintBox(el,'grad',INK)}catch(e){}});
+  document.querySelectorAll('.badge,.item button,.tabs button.on').forEach(function(el){try{paintBox(el,ACC,INK)}catch(e){}});
+  document.querySelectorAll('.cart,.slot.sel').forEach(function(el){try{paintBox(el,GRN,'#06280f')}catch(e){}});
+  document.querySelectorAll('.dj-user').forEach(function(el){try{paintBox(el,'grad',INK,'left')}catch(e){}});
+  try{paintBar(document.querySelector('.logo .bar'))}catch(e){}
+  try{paintGlow(document.querySelector('.glow'))}catch(e){}
+}
+isForcedDark(function(fd){
+  if(!fd)return;
+  document.documentElement.classList.add('dj-fd');
+  paintAll();
+  if(document.fonts){try{document.fonts.load('900 100px Archivo').then(paintAll)}catch(e){} if(document.fonts.ready)document.fonts.ready.then(paintAll)} setTimeout(paintAll,600); setTimeout(paintAll,1800);
+  var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(paintAll,150)});
+  document.addEventListener('click',function(){setTimeout(paintAll,60)});
+  var f=document.getElementById('dj-form');
+  if(f)f.addEventListener('submit',function(){setTimeout(paintAll,80)});
+});
+})();
+</script>
 </body>
 </html>

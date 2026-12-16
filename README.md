@@ -31,6 +31,9 @@ A página apresenta o comércio, mostra o cardápio ou os serviços e leva o cli
 - **Pacotes** com alternância pagamento único x mensalidade
 - **Integrações extras** (pagamento online, chatbot WhatsApp, Maps, Instagram, fidelidade, relatórios) com prazo combinado
 - **Formulário de amostra grátis** que monta a mensagem no aparelho do visitante
+- Seção **"Trabalho no ar"** com arte dos modelos (AgendaFácil, Bella Napoli e VagaCerta AI)
+- **Chatbox assistente** que responde tipos de site, preços, formas de pagamento, garantia e integrações
+- **Compensação de modo escuro forçado** (Samsung Internet) para manter as cores vivas em qualquer navegador
 - Seção **"Quem faz"** e privacidade/LGPD
 
 ---
@@ -41,7 +44,7 @@ A página apresenta o comércio, mostra o cardápio ou os serviços e leva o cli
 |---|---|
 | **HTML5** | Estrutura da página |
 | **CSS3** | Visual premium, animações e responsividade |
-| **JavaScript** | Demonstração clicável, calculadora e formulário |
+| **JavaScript** | Demonstração clicável, calculadora, formulário e chatbox assistente |
 | **WebP** | Imagens otimizadas em alta resolução |
 | **Vercel** | Hospedagem e deploy automático via GitHub |
 | **Vercel Web Analytics** | Contagem de visitas anônima e agregada |
@@ -59,9 +62,11 @@ A página apresenta o comércio, mostra o cardápio ou os serviços e leva o cli
         ↓
 4. Compara pacotes: pagamento único ou mensalidade
         ↓
-5. Pede a amostra grátis pelo formulário ou pelo Instagram
+5. Tira dúvidas no chatbox assistente (tipos de site, preços e pagamento)
         ↓
-6. Aprova a amostra antes de pagar qualquer valor
+6. Pede a amostra grátis pelo formulário ou pelo Instagram
+        ↓
+7. Aprova a amostra antes de pagar qualquer valor
 ```
 
 ---
@@ -94,7 +99,7 @@ Acesse: `http://localhost:8000`
 
 ## Deploy em Produção
 
-O projeto é hospedado na **Vercel** com **deploy automático via push na branch `main`** deste repositório.
+O projeto é hospedado na **Vercel**. Este repositório guarda o código-fonte da página; a publicação em produção é feita na Vercel a partir desta mesma versão.
 
 - Frontend: **Vercel** (página estática)
 - Domínio: `dev-johnn.vercel.app`
@@ -116,6 +121,7 @@ dev-johnn/
 ├── loja.webp       # Nicho: loja
 ├── servicos.webp   # Nicho: serviços
 ├── johnny.webp     # Foto da seção "Quem faz"
+├── trabalhos-arte-v13.webp  # Arte da seção "Trabalho no ar"
 └── README.md       # Este arquivo
 ```
 
